@@ -31,9 +31,9 @@ database and no security. Time box: 90 minutes.
 
 ## Progress
 
-- [ ] `POST`
+- [x] `POST`
 - [ ] `GET` all
-- [ ] `GET` by id
+- [x] `GET` by id
 - [ ] `PUT`
 - [ ] `DELETE`
 
