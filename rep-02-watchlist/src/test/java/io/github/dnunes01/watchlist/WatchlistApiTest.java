@@ -27,15 +27,25 @@ public class WatchlistApiTest {
     @Test
     void createTrimsNameReturns201() throws Exception {
         mockMvc.perform(post("/api/v1/watchlists")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content("""
-                        {"name":" Tech Stocks","description":"Companies I am following"}
-                        """))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name":" Tech Stocks","description":"Companies I am following"}
+                                """))
                 .andExpect(status().isCreated())
                 .andExpect(header().exists("Location"))
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.name").value("Tech Stocks"));
 
 
+    }
+
+    @Test
+    void createWithTooShortNameReturns400() throws Exception {
+        mockMvc.perform(post("/api/v1/watchlists")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"name":"  A  "}
+                        """))
+                .andExpect(status().isBadRequest());
     }
 }
