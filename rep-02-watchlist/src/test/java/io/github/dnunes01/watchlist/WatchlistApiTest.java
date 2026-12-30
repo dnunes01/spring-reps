@@ -46,6 +46,7 @@ public class WatchlistApiTest {
                 .content("""
                         {"name":"  A  "}
                         """))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("name must be between 3 and 30 characters"));
     }
 }
