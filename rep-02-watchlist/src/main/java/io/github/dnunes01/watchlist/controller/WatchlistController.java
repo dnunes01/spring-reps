@@ -5,10 +5,7 @@ import io.github.dnunes01.watchlist.dto.WatchlistResponseDTO;
 import io.github.dnunes01.watchlist.service.WatchlistService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 
@@ -27,6 +24,11 @@ public class WatchlistController {
         WatchlistResponseDTO responseDTO = watchlistService.create(watchlistRequestDTO);
         URI uri = URI.create("/api/v1/watchlists/" + responseDTO.id());
         return ResponseEntity.created(uri).body(responseDTO);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<WatchlistResponseDTO> get(@PathVariable Long id) {
+        return ResponseEntity.ok().body(watchlistService.get(id));
     }
 
 }

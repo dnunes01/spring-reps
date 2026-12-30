@@ -13,4 +13,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponseDTO> handleDuplicateEntryException(DuplicateEntryException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponseDTO(ex.getMessage()));
     }
+
+    @ExceptionHandler(NotFoundWatchlistException.class)
+    public ResponseEntity<ErrorResponseDTO> handleNotFoundWatchlistException(NotFoundWatchlistException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponseDTO(ex.getMessage()));
+    }
 }
