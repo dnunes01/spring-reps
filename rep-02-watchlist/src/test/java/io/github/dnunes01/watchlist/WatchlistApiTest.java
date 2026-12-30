@@ -4,10 +4,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -20,5 +22,20 @@ public class WatchlistApiTest {
     void getMissingIdReturns404() throws Exception {
         mockMvc.perform(get("/api/v1/watchlists/99"))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void createTrimsNameReturns201() throws Exception {
+        mockMvc.perform(post("/api/v1/watchlists")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"name":" Tech Stocks","description":"Companies I am following"}
+                        """))
+                .andExpect(status().isCreated())
+                .andExpect(header().exists("Location"))
+                .andExpect(jsonPath("$.id").exists())
+                .andExpect(jsonPath("$.name").value("Tech Stocks"));
+
+
     }
 }
