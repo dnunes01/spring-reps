@@ -1,0 +1,30 @@
+package io.github.dnunes01.watchlist.service;
+
+import io.github.dnunes01.watchlist.dto.WatchlistRequestDTO;
+import io.github.dnunes01.watchlist.dto.WatchlistResponseDTO;
+import io.github.dnunes01.watchlist.model.Watchlist;
+import org.springframework.stereotype.Service;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+
+@Service
+public class WatchlistService {
+    private final Map<Long, Watchlist> watchlistMap = new ConcurrentHashMap<>();
+    private final AtomicLong nextId = new AtomicLong(1);
+
+    public WatchlistResponseDTO create(WatchlistRequestDTO watchlistRequestDTO) {
+        for  (Watchlist watchlist : watchlistMap.values()) {
+            if (watchlist.name().equalsIgnoreCase(watchlistRequestDTO.name())) {
+                throw new RuntimeException("Watchlist already exists"); //FIXME - create custom error handler
+            }
+        }
+
+        Long id =  nextId.getAndIncrement();
+        Watchlist watchlist = new Watchlist(id, watchlistRequestDTO.name(), watchlistRequestDTO.description());
+        watchlistMap.put(id, watchlist);
+        return new WatchlistResponseDTO(id, watchlistRequestDTO.name(), watchlistRequestDTO.description());
+
+    }
+}
