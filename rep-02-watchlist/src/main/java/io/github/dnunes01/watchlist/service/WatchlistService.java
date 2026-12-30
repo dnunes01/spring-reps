@@ -2,6 +2,7 @@ package io.github.dnunes01.watchlist.service;
 
 import io.github.dnunes01.watchlist.dto.WatchlistRequestDTO;
 import io.github.dnunes01.watchlist.dto.WatchlistResponseDTO;
+import io.github.dnunes01.watchlist.exception.DuplicateEntryException;
 import io.github.dnunes01.watchlist.model.Watchlist;
 import org.springframework.stereotype.Service;
 
@@ -17,7 +18,7 @@ public class WatchlistService {
     public WatchlistResponseDTO create(WatchlistRequestDTO watchlistRequestDTO) {
         for  (Watchlist watchlist : watchlistMap.values()) {
             if (watchlist.name().equalsIgnoreCase(watchlistRequestDTO.name())) {
-                throw new RuntimeException("Watchlist already exists"); //FIXME - create custom error handler
+                throw new DuplicateEntryException("Watchlist " + watchlist.name() + " already exists");
             }
         }
 
