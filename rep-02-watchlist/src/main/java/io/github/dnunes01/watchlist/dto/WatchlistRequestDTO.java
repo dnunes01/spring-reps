@@ -4,11 +4,11 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record WatchlistRequestDTO(
-        @NotBlank
-        @Size(min = 3, max = 30)
+        @NotBlank(message = "is required")
+        @Size(min = 3, max = 30, message = "must be between 3 and 30 characters")
         String name,
 
-        @Size(max = 100)
+        @Size(max = 100, message = "must be less than 100 characters")
         String description
 ) {
 
