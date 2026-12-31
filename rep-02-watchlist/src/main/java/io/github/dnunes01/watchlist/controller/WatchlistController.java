@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/watchlists")
@@ -31,4 +32,8 @@ public class WatchlistController {
         return ResponseEntity.ok().body(watchlistService.get(id));
     }
 
+    @GetMapping
+    public ResponseEntity<List<WatchlistResponseDTO>> getAll() {
+        return ResponseEntity.ok().body(watchlistService.getAll());
+    }
 }
