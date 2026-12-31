@@ -44,4 +44,10 @@ public class WatchlistService {
         }
         return new WatchlistResponseDTO(watchlist.id(), watchlist.name(), watchlist.description());
     }
+
+    public void delete(Long id) {
+        if (watchlists.remove(id) == null) {
+            throw new NotFoundWatchlistException("Watchlist: " + id + " not found");
+        }
+    }
 }

@@ -36,4 +36,10 @@ public class WatchlistController {
     public ResponseEntity<List<WatchlistResponseDTO>> getAll() {
         return ResponseEntity.ok().body(watchlistService.getAll());
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        watchlistService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
 }
