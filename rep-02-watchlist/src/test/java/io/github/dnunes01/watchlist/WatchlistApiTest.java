@@ -40,12 +40,30 @@ public class WatchlistApiTest {
     }
 
     @Test
+    void getCreatedWatchlistReturns200() throws Exception {
+        String location = mockMvc.perform(post("/api/v1/watchlists")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name":"Healthcare","description":"Hospitals and Pharma"}
+                                """))
+                .andExpect(status().isCreated())
+                .andReturn()
+                .getResponse()
+                .getHeader("Location");
+
+        mockMvc.perform(get(location))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Healthcare"))
+                .andExpect(jsonPath("$.description").value("Hospitals and Pharma"));
+    }
+
+    @Test
     void createWithTooShortNameReturns400() throws Exception {
         mockMvc.perform(post("/api/v1/watchlists")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content("""
-                        {"name":"  A  "}
-                        """))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name":"  A  "}
+                                """))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("name must be between 3 and 30 characters"));
     }
