@@ -32,10 +32,10 @@ database and no security. Time box: 90 minutes.
 ## Progress
 
 - [x] `POST`
-- [ ] `GET` all
+- [x] `GET` all
 - [x] `GET` by id
 - [ ] `PUT`
-- [ ] `DELETE`
+- [x] `DELETE`
 
 ## Working rules
 
