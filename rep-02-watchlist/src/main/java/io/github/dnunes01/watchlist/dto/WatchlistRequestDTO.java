@@ -8,7 +8,7 @@ public record WatchlistRequestDTO(
         @Size(min = 3, max = 30, message = "must be between 3 and 30 characters")
         String name,
 
-        @Size(max = 100, message = "must be less than 100 characters")
+        @Size(max = 100, message = "must be 100 characters or less")
         String description
 ) {
 
