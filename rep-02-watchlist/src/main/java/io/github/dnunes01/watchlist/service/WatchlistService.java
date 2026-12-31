@@ -38,10 +38,10 @@ public class WatchlistService {
     }
 
     public WatchlistResponseDTO get(Long id) {
-        if (!watchlists.containsKey(id)) {
+        Watchlist watchlist = watchlists.get(id);
+        if (watchlist == null) {
             throw new NotFoundWatchlistException("Watchlist: " + id + " not found");
         }
-        Watchlist watchlist = watchlists.get(id);
         return new WatchlistResponseDTO(watchlist.id(), watchlist.name(), watchlist.description());
     }
 }
