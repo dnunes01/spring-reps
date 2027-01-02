@@ -34,7 +34,7 @@ database and no security. Time box: 90 minutes.
 - [x] `POST`
 - [x] `GET` all
 - [x] `GET` by id
-- [ ] `PUT`
+- [x] `PUT`
 - [x] `DELETE`
 
 ## Working rules

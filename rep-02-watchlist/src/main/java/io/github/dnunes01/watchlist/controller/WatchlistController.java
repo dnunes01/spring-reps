@@ -42,4 +42,9 @@ public class WatchlistController {
         watchlistService.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<WatchlistResponseDTO> update(@PathVariable Long id, @Valid @RequestBody WatchlistRequestDTO watchlistRequestDTO) {
+        return ResponseEntity.ok().body(watchlistService.update(id, watchlistRequestDTO));
+    }
 }

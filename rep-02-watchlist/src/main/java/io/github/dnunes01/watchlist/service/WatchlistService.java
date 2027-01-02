@@ -50,4 +50,20 @@ public class WatchlistService {
             throw new NotFoundWatchlistException("Watchlist: " + id + " not found");
         }
     }
+
+    public WatchlistResponseDTO update(Long id, WatchlistRequestDTO watchlistRequestDTO) {
+        Watchlist watchlist = watchlists.get(id);
+        if (watchlist == null) {
+            throw new NotFoundWatchlistException("Watchlist: " + id + " not found");
+        }
+        for (Watchlist w : watchlists.values()) {
+            if (w.name().equalsIgnoreCase(watchlistRequestDTO.name())
+                    && !w.id().equals(watchlist.id())) {
+                throw new DuplicateEntryException("Watchlist " + w.name() + " already exists");
+            }
+        }
+        Watchlist updated = new Watchlist(id, watchlistRequestDTO.name(), watchlistRequestDTO.description());
+        watchlists.replace(id, updated);
+        return new WatchlistResponseDTO(updated.id(), updated.name(), updated.description());
+    }
 }
